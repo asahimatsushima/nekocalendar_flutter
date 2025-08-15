@@ -1,0 +1,354 @@
+===== SYSTEM =====
+ProductName:		macOS
+ProductVersion:		15.6
+BuildVersion:		24G84
+Darwin matsushimaakirahinoMacBook-Pro.local 24.6.0 Darwin Kernel Version 24.6.0: Mon Jul 14 11:28:17 PDT 2025; root:xnu-11417.140.69~1/RELEASE_X86_64 x86_64
+
+===== TOOL VERSIONS =====
+/usr/local/share/flutter/bin//flutter
+Flutter 3.32.8 • channel stable • https://github.com/flutter/flutter.git
+Framework • revision edada7c56e (3 weeks ago) • 2025-07-25 14:08:03 +0000
+Engine • revision ef0cd00091 (3 weeks ago) • 2025-07-24 12:23:50 -0700
+Tools • Dart 3.8.1 • DevTools 2.45.1
+/usr/local/share/flutter/bin//dart
+Dart SDK version: 3.8.1 (stable) (Wed May 28 00:47:25 2025 -0700) on "macos_x64"
+/usr/bin/xcodebuild
+Xcode 16.4
+Build version 16F6
+/Applications/Xcode.app/Contents/Developer
+/Users/matsushimaasahi/.rbenv/shims/pod
+1.16.2
+ruby 3.2.2 (2023-03-30 revision e51014f9c0) [x86_64-darwin24]
+
+===== FLUTTER DOCTOR =====
+[✓] Flutter (Channel stable, 3.32.8, on macOS 15.6 24G84 darwin-x64, locale ja-JP) [334ms]
+    • Flutter version 3.32.8 on channel stable at /usr/local/share/flutter
+    • Upstream repository https://github.com/flutter/flutter.git
+    • Framework revision edada7c56e (3 weeks ago), 2025-07-25 14:08:03 +0000
+    • Engine revision ef0cd00091
+    • Dart version 3.8.1
+    • DevTools version 2.45.1
+
+[✗] Android toolchain - develop for Android devices [230ms]
+    ✗ Unable to locate Android SDK.
+      Install Android Studio from: https://developer.android.com/studio/index.html
+      On first launch it will assist you in installing the Android SDK components.
+      (or visit https://flutter.dev/to/macos-android-setup for detailed instructions).
+      If the Android SDK has been installed to a custom location, please use
+      `flutter config --android-sdk` to update to that location.
+
+
+[✓] Xcode - develop for iOS and macOS (Xcode 16.4) [2.9s]
+    • Xcode at /Applications/Xcode.app/Contents/Developer
+    • Build 16F6
+    • CocoaPods version 1.16.2
+
+[✓] Chrome - develop for the web [22ms]
+    • Chrome at /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+
+[!] Android Studio (not installed) [20ms]
+    • Android Studio not found; download from https://developer.android.com/studio/index.html
+      (or visit https://flutter.dev/to/macos-android-setup for detailed instructions).
+
+[✓] VS Code (version 1.102.3) [19ms]
+    • VS Code at /Applications/Visual Studio Code.app/Contents
+    • Flutter extension version 3.116.0
+
+[✓] Connected device (1 available) [10.9s]
+    • Chrome (web) • chrome • web-javascript • Google Chrome 139.0.7258.66
+    ! Error: Browsing on the local area network for マツシマ. Ensure the device is unlocked and attached with a cable or associated with the same local area network as this Mac.
+      The device must be opted into Developer Mode to connect wirelessly. (code -27)
+
+[✓] Network resources [628ms]
+    • All expected network resources are available.
+
+! Doctor found issues in 2 categories.
+
+===== SIMULATOR (runtimes & devices) =====
+== Runtimes ==
+iOS 18.6 (18.6 - 22G86) - com.apple.CoreSimulator.SimRuntime.iOS-18-6
+== Devices ==
+-- iOS 18.6 --
+    iPhone 16 Pro (03FA426D-228E-4769-9D38-6A19F0112F17) (Shutdown) 
+    iPhone 16 Pro Max (9753E44D-8E25-4A02-B74B-A4664332DC8B) (Shutdown) 
+    iPhone 16e (6D5D782A-EEB9-41DA-A055-89D139C94FBD) (Shutdown) 
+    iPhone 16 (79FDA0C0-7A42-47DE-ADD7-6A75908A2811) (Shutdown) 
+    iPhone 16 Plus (5815FB67-B61E-42BB-99D6-B0987B0160EB) (Shutdown) 
+    iPad Pro 11-inch (M4) (FFD29623-338D-42DF-BFFB-8495AE37933A) (Shutdown) 
+    iPad Pro 13-inch (M4) (97875674-0C0B-491C-ADC5-C67B6A903114) (Shutdown) 
+    iPad mini (A17 Pro) (DCD8E291-F1C9-4931-9E29-068E06B2BEC4) (Shutdown) 
+    iPad (A16) (BF77996F-0063-452B-BFCD-B51993334B7D) (Shutdown) 
+    iPad Air 13-inch (M3) (78E88624-DCCF-49F0-A671-F3531DDA3A7A) (Shutdown) 
+    iPad Air 11-inch (M3) (ECD3D35B-130F-4E00-833A-C3EC7AC8944A) (Shutdown) 
+
+===== PUBSPEC (deps) =====
+name: nekocalendar
+description: "Nekomaru Calendar Flutter App"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  table_calendar: ^3.0.9
+  firebase_core: ^2.27.0
+  cloud_firestore: ^4.17.2
+  firebase_auth: ^4.17.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+  fonts:
+    - family: KTEGAKI
+      fonts:
+        - asset: assets/fonts/KTEGAKI.ttf
+
+# macOSをビルド対象から除外（エラー回避用）
+platforms:
+  ios:
+    version: "16.0"
+  macos: false
+===== IOS: Podfile =====
+platform :ios, '16.0'
+ENV['COCOAPODS_DISABLE_STATS'] = 'true'
+
+project 'Runner', { 'Debug' => :debug, 'Profile' => :release, 'Release' => :release }
+
+def flutter_root
+  generated = File.expand_path(File.join('..','Flutter','Generated.xcconfig'), __FILE__)
+  raise "#{generated} must exist. Run flutter pub get first" unless File.exist?(generated)
+  File.foreach(generated) do |line|
+    m = line.match(/FLUTTER_ROOT\=(.*)/); return m[1].strip if m
+  end
+  raise "FLUTTER_ROOT not found in #{generated}"
+end
+
+require File.expand_path(File.join('packages','flutter_tools','bin','podhelper'), flutter_root)
+flutter_ios_podfile_setup
+
+target 'Runner' do
+  use_frameworks!
+  flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
+  target 'RunnerTests' do
+    inherit! :search_paths
+  end
+end
+
+post_install do |installer|
+  installer.pods_project.targets.each do |t|
+    flutter_additional_ios_build_settings(t)
+    t.build_configurations.each do |c|
+      c.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '16.0'
+      # Intel Mac なので x86_64 を除外しない（過去の除外設定を消す）
+      c.build_settings.delete('EXCLUDED_ARCHS[sdk=iphonesimulator*]')
+    end
+  end
+end
+===== IOS: xcconfig =====
+[Debug.xcconfig]
+#include "Pods/Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"
+#include "Generated.xcconfig"
+[Release.xcconfig]
+#include "Pods/Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"
+#include "Generated.xcconfig"
+[Profile.xcconfig]
+#include "Pods/Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig"
+#include "Generated.xcconfig"
+===== IOS: project.pbxproj (targets & deployment) =====
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
+		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
+		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
+		5754AB156363F016225D9075 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0FB86991B5BAD5C1D4F89A4E /* Pods_Runner.framework */; };
+		6DB2E2FA7313A49919939D32 /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F154D3DF89D6EDF20E5E67 /* Pods_RunnerTests.framework */; };
+		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
+		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
+		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
+		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		331C8085294A63A400263BE5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 97C146ED1CF9000F007C117D;
+			remoteInfo = Runner;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		9705A1C41CF9048500538489 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0FB86991B5BAD5C1D4F89A4E /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
+		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
+		19F154D3DF89D6EDF20E5E67 /* Pods_RunnerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RunnerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		2A740146710057668558F92B /* Pods-RunnerTests.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile.xcconfig"; sourceTree = "<group>"; };
+		331C807B294A618700263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
+		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
+		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
+		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		79ED3D693487C6A44B9797D9 /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
+		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Release.xcconfig; path = Flutter/Release.xcconfig; sourceTree = "<group>"; };
+		8DE515A8F73DC5430659BBF9 /* Pods-RunnerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug.xcconfig"; sourceTree = "<group>"; };
+		9740EEB21CF90195004384FC /* Debug.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Debug.xcconfig; path = Flutter/Debug.xcconfig; sourceTree = "<group>"; };
+		9740EEB31CF90195004384FC /* Generated.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Generated.xcconfig; path = Flutter/Generated.xcconfig; sourceTree = "<group>"; };
+		97C146EE1CF9000F007C117D /* Runner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Runner.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		97C146FB1CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		97C146FD1CF9000F007C117D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D7790C67C305A70A830316EF /* Pods-RunnerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release.xcconfig"; sourceTree = "<group>"; };
+		DC3746E384B4DB5C7E7B6898 /* Pods-Runner.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig"; sourceTree = "<group>"; };
+		E8B00ED0AD0707CDFDFC21CE /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		97C146EB1CF9000F007C117D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5754AB156363F016225D9075 /* Pods_Runner.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D44DA88BDF454CDE35FCDD5A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6DB2E2FA7313A49919939D32 /* Pods_RunnerTests.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1E753E52AA13A842B98B2736 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				0FB86991B5BAD5C1D4F89A4E /* Pods_Runner.framework */,
+				19F154D3DF89D6EDF20E5E67 /* Pods_RunnerTests.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		1FACDF0E75C72D329A26E0B1 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				79ED3D693487C6A44B9797D9 /* Pods-Runner.debug.xcconfig */,
+				E8B00ED0AD0707CDFDFC21CE /* Pods-Runner.release.xcconfig */,
+				DC3746E384B4DB5C7E7B6898 /* Pods-Runner.profile.xcconfig */,
+				8DE515A8F73DC5430659BBF9 /* Pods-RunnerTests.debug.xcconfig */,
+				D7790C67C305A70A830316EF /* Pods-RunnerTests.release.xcconfig */,
+				2A740146710057668558F92B /* Pods-RunnerTests.profile.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		331C8082294A63A400263BE5 /* RunnerTests */ = {
+			isa = PBXGroup;
+			children = (
+				331C807B294A618700263BE5 /* RunnerTests.swift */,
+			);
+			path = RunnerTests;
+			sourceTree = "<group>";
+		};
+		9740EEB11CF90186004384FC /* Flutter */ = {
+
+--- grep IPHONEOS_DEPLOYMENT_TARGET ---
+ios/Runner.xcodeproj/project.pbxproj:457:				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+ios/Runner.xcodeproj/project.pbxproj:587:				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+ios/Runner.xcodeproj/project.pbxproj:638:				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+
+--- grep EXCLUDED_ARCHS ---
+
+===== PODS CONTENT CHECK =====
+955:  - cloud_firestore (4.17.5):
+1123:  - cloud_firestore (from `.symlinks/plugins/cloud_firestore/ios`)
+1151:  cloud_firestore:
+1152:    :path: ".symlinks/plugins/cloud_firestore/ios"
+1163:  cloud_firestore: 003d53b6b8b392600b7769acf9421cc4f23e5911
+966:    - FirebaseFirestore (~> 10.25.0)
+990:  - FirebaseFirestore (10.25.0):
+993:    - FirebaseFirestoreInternal (= 10.25.0)
+995:  - FirebaseFirestoreInternal (10.25.0):
+1138:    - FirebaseFirestore
+1139:    - FirebaseFirestoreInternal
+1172:  FirebaseFirestore: 977ccc27a3caa5d68279f209c3b0450f85b9dc5f
+1173:  FirebaseFirestoreInternal: 04b8afa77b4e5b84e86ab5ad985193e9573239fa
+
+--- cloud_firestore headers exist? ---
+NO cloud_firestore headers dir
+--- Firestore modulemap ---
+
+===== GeneratedPluginRegistrant.m (head) =====
+//
+//  Generated file. Do not edit.
+//
+
+// clang-format off
+
+#import "GeneratedPluginRegistrant.h"
+
+#if __has_include(<cloud_firestore/FLTFirebaseFirestorePlugin.h>)
+#import <cloud_firestore/FLTFirebaseFirestorePlugin.h>
+#else
+@import cloud_firestore;
+#endif
+
+#if __has_include(<firebase_auth/FLTFirebaseAuthPlugin.h>)
+#import <firebase_auth/FLTFirebaseAuthPlugin.h>
+#else
+@import firebase_auth;
+#endif
+
+#if __has_include(<firebase_core/FLTFirebaseCorePlugin.h>)
+#import <firebase_core/FLTFirebaseCorePlugin.h>
+#else
+@import firebase_core;
+#endif
+
+@implementation GeneratedPluginRegistrant
+
++ (void)registerWithRegistry:(NSObject<FlutterPluginRegistry>*)registry {
+  [FLTFirebaseFirestorePlugin registerWithRegistrar:[registry registrarForPlugin:@"FLTFirebaseFirestorePlugin"]];
+  [FLTFirebaseAuthPlugin registerWithRegistrar:[registry registrarForPlugin:@"FLTFirebaseAuthPlugin"]];
+  [FLTFirebaseCorePlugin registerWithRegistrar:[registry registrarForPlugin:@"FLTFirebaseCorePlugin"]];
+}
+
+@end
+
+===== LAST BUILD LOG (if any) =====
+ios
+39ce351405d6ea8a28c389bba46dfd52

@@ -1,0 +1,6 @@
+{
+  "files.exclude": {
+    "**/Pods": false
+  },
+  "cmake.sourceDirectory": "/Users/matsushimaasahi/nekocalendar/linux/runner"
+}

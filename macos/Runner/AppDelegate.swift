@@ -1,13 +1,12 @@
 import Cocoa
 import FlutterMacOS
+import FirebaseCore  // ← ★追加！
 
 @main
 class AppDelegate: FlutterAppDelegate {
-  override func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
-    return true
-  }
+  override func applicationDidFinishLaunching(_ notification: Notification) {
+    FirebaseApp.configure()  // ← ★追加！
 
-  override func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool {
-    return true
+    super.applicationDidFinishLaunching(notification)
   }
 }
