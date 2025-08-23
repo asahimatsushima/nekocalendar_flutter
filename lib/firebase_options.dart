@@ -77,5 +77,4 @@ class DefaultFirebaseOptions {
     authDomain: 'nekomarucalendar.firebaseapp.com',
     storageBucket: 'nekomarucalendar.firebasestorage.app',
   );
-
 }
